@@ -1,0 +1,53 @@
+# Timelesslow
+Abra index.html em um navegador moderno. Dados armazenados localmente no navegador. Lembretes funcionam com a página aberta. Mensagens são planejadas e enviadas manualmente; integração automática e sincronização entre dispositivos exigem backend e APIs autorizadas. Planilha suporta edição, linhas, colunas, SUM e exportação CSV. Não há login nesta versão.
+
+Toques: importe áudio de até 30 segundos ao criar um lembrete. O áudio fica no IndexedDB local. A reprodução depende da página ativa e das permissões de reprodução do navegador. Não substitui o despertador nativo.
+
+Nova aba Sobre o Timelesslow: propósito, origem, benefícios, limitações e atalhos para as ferramentas.
+
+A identidade visual utiliza assets/images/logo.png (caracol em degradê laranja neon e vermelho), também usado como favicon.
+
+## Publicação no GitHub Pages
+
+1. Crie um repositório no GitHub.
+2. Envie o conteúdo desta pasta, mantendo a estrutura.
+3. Em Settings > Pages, selecione Deploy from a branch, main e /(root). Salve.
+
+## Estrutura
+
+- `index.html`: estrutura da interface.
+- `css/style.css`: estilos e responsividade.
+- `js/script.js`: funcionalidades.
+- `assets/images/logo.png`: identidade visual e favicon.
+
+### Mensagens
+WhatsApp: números brasileiros com DDD recebem +55 automaticamente; use +DDI para números internacionais. Instagram: abrir conversa via ig.me e copiar texto separadamente. O envio exige confirmação manual. Mensagens vencidas são sinalizadas ao retornar ao site.
+
+## Contas conectadas
+A seção de integrações informa o estado real (não conectado) e aponta para a documentação oficial. Não há autenticação OAuth, backend, envio automático ou coleta de credenciais nesta versão. Para implementar envio real, é necessário registrar um aplicativo Meta, obter permissões, implementar autorização oficial e armazenamento seguro no servidor, e criar um agendador persistente que respeite as regras de mensagens. Contas pessoais não são suportadas para esse tipo de envio pelas APIs oficiais. O fluxo manual anterior permanece.
+
+## Layout responsivo
+Menu em grade no celular, formulários em coluna, planilhas com rolagem própria e lembretes adaptados à altura da tela.
+
+### Alarmes contínuos e notificações do dispositivo
+- O toque personalizado (até 30 s) ou padrão repete até pressionar **Desativar alarme**. O teste padrão dura apenas 3 s. Alarmes simultâneos entram em fila.
+- Clique em **Ativar notificações** e autorize no navegador. Uma notificação de teste confirma a configuração quando suportada. O service worker permite notificações nativas em navegadores móveis compatíveis via HTTPS (GitHub Pages). No iOS, pode ser necessário instalar o site na tela de início; suporte depende do navegador/sistema.
+- O site precisa permanecer em execução para detectar horários. O navegador pode suspender abas em segundo plano e bloquear áudio automático; nesse caso use Reproduzir. Não há push remoto ou garantia de funcionamento com o site fechado ou aparelho bloqueado. Abrir a notificação retorna ao site; desligue o alarme no painel.
+
+## Atualização de interface
+Removidas animações de painel e rolagem suave; apenas os contornos dos botões animam. Os caminhos CSS/JS incluem versão para evitar cache antigo.
+
+### Brilho com fade
+O contorno dos botões aumenta e diminui suavemente em 1,5 segundo (750 ms de entrada e 750 ms de saída), sem animar o painel, alterar sua opacidade ou deslocar o conteúdo. Respeita a preferência por movimento reduzido. Atualize index.html e css/style.css juntos para evitar cache antigo.
+
+## Timelesslow 2.0
+Painel com rotina, métricas, calendário, tarefas, gráfico semanal, notas rápidas e timer. Menu por categorias, recolhível no celular. Modo foco com pausas configuráveis; notas com edição e pesquisa; rotina semanal (sem alarmes próprios); Kanban com arrastar e seletor; metas por etapas; finanças locais; estatísticas reais; personalização de cartões e exportação JSON (sem áudio e sem restauração automática). As notas usam texto simples; não há sons ambientes. O armazenamento `chronos` e o IndexedDB de áudio foram mantidos. Os novos módulos são `css/workspace.css` e `js/workspace.js`. Atualize todos os arquivos no GitHub, incluindo `sw.js`. O site continua sem login, sincronização ou envio automático. Alarmes exigem página ativa. O fade de borda de 1,5 s foi preservado.
+
+## Identidade neon (2.0.2)
+Paleta da referência: #FFAC04 → #FF5C00 → #FF0800. Caracol, botões principais e gráficos usam o degradê; links e textos de destaque usam tons laranja com contraste por tema. Mantidos o fade de borda de 1,5 s, os dados locais e as funcionalidades. Atualize todos os arquivos, incluindo a logo e o index.html (caminhos relativos versionados).
+
+### Tema Blush (2.0.3)
+Tema claro rosado com destaques suaves; tema escuro neon preservado. A troca de tema usa fade de 600 ms, somente no botão de alternância, e respeita a preferência por movimento reduzido.
+
+### Timelesslow Pulse
+Novo toque padrão original de 3 segundos, com oito notas, timbre digital suave e ritmo animado. O teste toca uma vez; lembretes repetem até desativar.
